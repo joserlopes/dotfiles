@@ -204,24 +204,13 @@ return {
 		vim.lsp.enable("zls")
 
 		vim.diagnostic.config({
-			virtual_text = true,
-			-- virtual_text = false,
+			-- virtual_text, signs and underline are set by focus mode (core/focus.lua)
 			virtual_lines = false,
-			-- virtual_lines = true,
 			float = {
 				focusable = false,
 				border = "rounded",
 				source = true,
 			},
-			-- underline = { severity = vim.diagnostic.severity.ERROR },
-			signs = vim.g.have_nerd_font and {
-				text = {
-					[vim.diagnostic.severity.ERROR] = "󰅚 ",
-					[vim.diagnostic.severity.WARN] = "󰀪 ",
-					[vim.diagnostic.severity.INFO] = "󰋽 ",
-					[vim.diagnostic.severity.HINT] = "󰌶 ",
-				},
-			} or {},
 			severity_sort = true,
 		})
 	end,

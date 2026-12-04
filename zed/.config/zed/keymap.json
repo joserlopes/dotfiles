@@ -215,7 +215,8 @@
       "space h p": "editor::ToggleSelectedDiffHunks",
       "space g b": "editor::BlameHover",
       "space g shift-b": "editor::OpenPermalinkToLine",
-      "space g g": "git_panel::ToggleFocus",
+      // Opens and focuses the panel; pressed again inside it, closes it
+      "space g g": "git_panel::Toggle",
 
       // grapple -> pinned tabs (pinned tabs always sit first in the pane)
       "space a": "pane::TogglePinTab",
@@ -227,6 +228,26 @@
 
       // chmod +x %
       "space e": ["task::Spawn", { "task_name": "chmod +x current file" }]
+    }
+  },
+
+  {
+    // Project-wide leader keys when no editor has focus (empty pane, welcome
+    // page, project panel). The git panel is left out so space keeps staging
+    // there without waiting for a chord.
+    "context": "!Editor && !Terminal && !GitPanel",
+    "bindings": {
+      "space p f": "file_finder::Toggle",
+      "space p s": "pane::DeploySearch"
+    }
+  },
+
+  {
+    // Close the git panel from its file list (not the commit message box).
+    // Plain space still stages, after a short wait; x stages immediately.
+    "context": "GitPanel && (ChangesList || HistoryList) && !GitBranchSelector && !GitRepositorySelector",
+    "bindings": {
+      "space g g": "git_panel::Toggle"
     }
   },
 

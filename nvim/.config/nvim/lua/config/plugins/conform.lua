@@ -10,11 +10,24 @@ return {
 				if vim.g.disable_autoformat or vim.b[bufnr].disable_autoformat then
 					return
 				end
-				return { timeout_ms = 2000, lsp_format = "fallback" }
+				local ft = vim.bo[bufnr].filetype
+				if ft == "cs" or ft == "razor" then
+					return nil -- handled by format_after_save below
+				end
+				return { timeout_ms = 500, lsp_format = "fallback" }
 			end,
+
+			format_after_save = function(bufnr)
+				local ft = vim.bo[bufnr].filetype
+				if ft == "cs" or ft == "razor" then
+					return { lsp_format = "fallback" }
+				end
+			end,
+
 			formatters_by_ft = {
 				lua = { "stylua" },
 				nix = { "alejandra" },
+				cs = { "csharpier" },
 				svelte = { "prettierd", "prettier", stop_after_first = true },
 				javascript = { "prettierd", "prettier", stop_after_first = true },
 				typescript = { "prettierd", "prettier", stop_after_first = true },

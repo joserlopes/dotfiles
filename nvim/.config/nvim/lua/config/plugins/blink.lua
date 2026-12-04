@@ -33,6 +33,10 @@ return {
 				auto_show_delay_ms = 0,
 			},
 			menu = {
+				-- Focus mode (core/focus.lua): only show the menu on <C-space>
+				auto_show = function()
+					return not vim.g.focus_mode
+				end,
 				draw = {
 					treesitter = { "lsp" },
 				},
@@ -54,6 +58,8 @@ return {
 
 		signature = {
 			enabled = true,
+			-- Focus mode (core/focus.lua) flips this; <C-k> still shows it by hand
+			trigger = { enabled = not vim.g.focus_mode },
 			window = {
 				show_documentation = true,
 			},

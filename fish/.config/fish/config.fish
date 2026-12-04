@@ -19,12 +19,12 @@ end
 
 # Add ~/.local/bin to PATH
 fish_add_path "$HOME/.local/bin"
+# Add ~/.local/bin to PATH
+fish_add_path "$HOME/.dotnet/tools"
 # Add go
-set -gx PATH $HOME/go/bin $PATH
+fish_add_path "$HOME/go/bin"
 # Add juliaup 
-set -gx PATH $HOME/.juliaup/bin $PATH
-# Add zig
-# set -gx PATH $HOME/zig $PATH
+fish_add_path "$HOME/.juliaup/bin"
 
 zoxide init --cmd cd fish | source
 starship init fish | source
@@ -36,3 +36,6 @@ set -gx VISUAL nvim
 set -q GHCUP_INSTALL_BASE_PREFIX[1]; or set GHCUP_INSTALL_BASE_PREFIX $HOME ; set -gx PATH $HOME/.cabal/bin /home/jrl/.ghcup/bin $PATH # ghcup-env
 
 eval (opam env --switch=default)
+
+# opencode
+fish_add_path /home/jrl/.opencode/bin
